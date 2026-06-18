@@ -1,1 +1,368 @@
-hello
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Premium SEO Tags -->
+  <title>AQUAVELT | Ultra-Premium Rainwater Harvesting & Solutions</title>
+  <meta name="description"
+    content="Experience the pinnacle of sustainable water engineering with AQUAVELT. Ultra-premium smart rainwater harvesting systems and heavy-duty architectural water tanks. Built for 2026.">
+  <meta name="keywords"
+    content="rainwater harvesting, premium water tanks, commercial water storage, agricultural tanks, sustainable engineering, smart filtration">
+  <meta name="author" content="AQUAVELT Global">
+  <link rel="canonical" href="https://aquavelt.com/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2'><path d='M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z' /><path d='M12 12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z' fill='%2310b981' opacity='0.4' /></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Premium Preloader Screen -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-container">
+      <div class="loader-logo">AQUAVELT</div>
+      <div class="loader-circle"></div>
+    </div>
+  </div>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition-overlay" id="transition-overlay"></div>
+
+  <!-- Premium Header -->
+  <header id="app-header">
+    <div class="container nav-container">
+      <a href="#/home" class="logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          <path d="M12 12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z" opacity="0.4" />
+        </svg>
+        <span>AQUAVELT</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="nav-links">
+        <li><a href="#/home" data-link="home">Home</a></li>
+        <li><a href="#/home2" data-link="home2">Commercial</a></li>
+        <li><a href="#/about" data-link="about">About</a></li>
+        <li><a href="#/products" data-link="products">Products</a></li>
+        <li><a href="#/guide" data-link="guide">Guide</a></li>
+        <li><a href="#/gallery" data-link="gallery">Gallery & FAQ</a></li>
+        <li><a href="#/contact" data-link="contact">Contact</a></li>
+      </ul>
+
+      <!-- Action Area -->
+      <div class="header-actions">
+        <!-- RTL Layout Toggle -->
+        <button class="theme-toggle" id="rtl-toggle-btn" aria-label="Toggle Layout Direction"
+          style="border: none; background: none; cursor: pointer; color: var(--text-primary);">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+            <line x1="4" y1="9" x2="20" y2="9"></line>
+            <polyline points="16 5 20 9 16 13"></polyline>
+            <line x1="20" y1="16" x2="4" y2="16"></line>
+            <polyline points="8 12 4 16 8 20"></polyline>
+          </svg>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark Mode">
+          <i data-lucide="sun" class="sun-icon" style="display:none;"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <button class="btn btn-primary" id="header-inquiry-btn">Inquire Now</button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Navigation Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <nav class="nav-drawer glass" id="nav-drawer"
+    style="overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem;">
+    <ul class="drawer-links" style="display: flex; flex-direction: column; gap: 1.2rem; list-style: none;">
+      <li><a href="#/home" data-link="home"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="home"
+            style="width: 20px; height: 20px;"></i> Home</a></li>
+      <li><a href="#/home2" data-link="home2"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="building-2"
+            style="width: 20px; height: 20px;"></i> Commercial Focus</a></li>
+      <li><a href="#/about" data-link="about"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="info"
+            style="width: 20px; height: 20px;"></i> About</a></li>
+      <li><a href="#/products" data-link="products"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="package"
+            style="width: 20px; height: 20px;"></i> Products</a></li>
+      <li><a href="#/guide" data-link="guide"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="book-open"
+            style="width: 20px; height: 20px;"></i> Guide</a></li>
+      <li><a href="#/gallery" data-link="gallery"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="image"
+            style="width: 20px; height: 20px;"></i> Gallery & FAQ</a></li>
+      <li><a href="#/contact" data-link="contact"
+          style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="mail"
+            style="width: 20px; height: 20px;"></i> Contact</a></li>
+    </ul>
+
+    <!-- Drawer Action Area (RTL, Theme, and Inquire Now) -->
+    <div class="drawer-actions" style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+      <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between;">
+        <span style="font-size: 0.95rem; font-weight: var(--fw-nav); color: var(--text-secondary);">Settings</span>
+        <div style="display: flex; gap: 0.75rem;">
+          <!-- RTL Layout Toggle inside drawer -->
+          <button class="theme-toggle drawer-action-btn" id="drawer-rtl-toggle" aria-label="Toggle Layout Direction"
+            style="border: 1px solid var(--border-color); background: none; cursor: pointer; color: var(--text-primary); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <polyline points="16 5 20 9 16 13"></polyline>
+              <line x1="20" y1="16" x2="4" y2="16"></line>
+              <polyline points="8 12 4 16 8 20"></polyline>
+            </svg>
+          </button>
+          <!-- Theme Toggle inside drawer -->
+          <button class="theme-toggle drawer-action-btn" id="drawer-theme-toggle" aria-label="Toggle Dark Mode"
+            style="border: 1px solid var(--border-color); background: none; cursor: pointer; color: var(--text-primary); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="sun" class="sun-icon" style="display:none;"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Inquire Now Button -->
+      <button class="btn btn-primary open-inquiry" id="drawer-inquiry-btn" style="width: 100%; border-radius: 20px; font-weight: var(--fw-btn);">Inquire Now</button>
+    </div>
+
+    <!-- Embedded Mobile/Tablet Consultation Form -->
+    <div
+      style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+      <h4 class="gradient-text"
+        style="font-family: var(--font-heading); font-weight: var(--fw-h3); font-size: 1.1rem; line-height: 1.2; display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="file-text" style="width: 18px; height: 18px; color: var(--primary);"></i> In-Drawer Consultation
+      </h4>
+      <form id="drawer-inquiry-form"
+        onsubmit="event.preventDefault(); alert('Consultation request received! Our engineering team will contact you within 2 hours.'); document.getElementById('nav-drawer').classList.remove('open'); document.getElementById('drawer-overlay').classList.remove('open'); this.reset();">
+        <div class="form-group" style="margin-bottom: 0.8rem;">
+          <label for="drw-name" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Full Name</label>
+          <input type="text" id="drw-name" required placeholder="Alice Vance"
+            style="padding: 0.6rem 0.8rem; font-size: 0.85rem;">
+        </div>
+        <div class="form-group" style="margin-bottom: 0.8rem;">
+          <label for="drw-email" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Email Address</label>
+          <input type="email" id="drw-email" required placeholder="alice@example.com"
+            style="padding: 0.6rem 0.8rem; font-size: 0.85rem;">
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="drw-scope" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Project Scope</label>
+          <select id="drw-scope"
+            style="padding: 0.6rem 0.8rem; font-size: 0.85rem; width: 100%; border: 1px solid var(--border-color); background-color: var(--bg-primary); color: var(--text-primary); border-radius: 8px;">
+            <option value="residential">Residential Villa</option>
+            <option value="commercial">Commercial Development</option>
+            <option value="agricultural">Agricultural Storage</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary"
+          style="width: 100%; padding: 0.6rem 1rem; font-size: 0.85rem; border-radius: 20px;">Submit
+          Consultation</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Dynamic Views Injector Shell -->
+  <main id="app-content">
+    <!-- Active view html dynamically goes here -->
+  </main>
+
+  <!-- Premium Multi-column Footer -->
+  <footer id="app-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-desc">
+          <a href="#/home" class="logo">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              <path d="M12 12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z" opacity="0.4" />
+            </svg>
+            <span>AQUAVELT</span>
+          </a>
+          <p>Architecting the future of ecological water conservation and state-of-the-art storage solutions. Built with
+            2026 intelligence and sustainable engineering.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="#/products?cat=residential">Residential Tanks</a></li>
+            <li><a href="#/products?cat=commercial">Commercial Systems</a></li>
+            <li><a href="#/products?cat=agricultural">Agricultural Storage</a></li>
+            <li><a href="#/products?cat=underground">Underground Vaults</a></li>
+            <li><a href="#/products?cat=modular">Modular Harvesting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Knowledge Center</h4>
+          <ul class="footer-links">
+            <li><a href="#/guide">Harvesting Guide</a></li>
+            <li><a href="#/guide?section=calculator">ROI Calculator</a></li>
+            <li><a href="#/gallery?section=faq">FAQ Database</a></li>
+            <li><a href="#/about?section=manufacturing">Manufacturing Standards</a></li>
+            <li><a href="#/about?section=sustainability">Eco Commitment</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Corporate Info</h4>
+          <ul class="footer-links">
+            <li><a href="#/about">Our Story & Team</a></li>
+            <li><a href="#/gallery?section=distributors">Distributor Networks</a></li>
+            <li><a href="#/contact">Request Consultation</a></li>
+            <li><a href="#/contact">Office Information</a></li>
+            <li><a href="#/contact?panel=open">Inquire Now</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 AQUAVELT International Systems Corp. All rights reserved.</p>
+        <p style="display:flex; gap: 1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Global Compliance</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Elements & Inquiry Drawer -->
+  <div class="fab-container">
+    <a href="https://wa.me/1234567890" target="_blank" class="fab fab-whatsapp" aria-label="Chat on WhatsApp">
+      <i data-lucide="message-square"></i>
+    </a>
+    <button class="fab fab-top" id="scroll-to-top" aria-label="Scroll to Top">
+      <i data-lucide="arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- Inquiry Backdrop Overlay -->
+  <div class="inquiry-overlay" id="inquiry-overlay"></div>
+
+  <!-- Interactive Slide-out Inquiry Panel -->
+  <div class="inquiry-panel" id="inquiry-panel">
+    <div class="inquiry-header">
+      <h3 class="gradient-text">Project Inquiry</h3>
+      <button class="inquiry-close" id="inquiry-close-btn" aria-label="Close Inquiry Panel">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="inquiry-form"
+      onsubmit="event.preventDefault(); alert('Thank you! Our technical engineering team will contact you within 2 hours.'); document.getElementById('inquiry-panel').classList.remove('open');">
+      <div class="form-group">
+        <label for="inq-name">Full Name</label>
+        <input type="text" id="inq-name" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label for="inq-email">Email Address</label>
+        <input type="email" id="inq-email" required placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label for="inq-phone">Phone Number</label>
+        <input type="tel" id="inq-phone" placeholder="+1 (555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label for="inq-project">Project Scope</label>
+        <select id="inq-project">
+          <option value="commercial">Commercial Estate</option>
+          <option value="residential">Residential Villa</option>
+          <option value="agricultural">Agricultural Facility</option>
+          <option value="underground">Underground Rainwater Storage</option>
+          <option value="other">Other Solution</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inq-capacity">Required Storage Capacity (Liters)</label>
+        <input type="number" id="inq-capacity" placeholder="e.g. 50000">
+      </div>
+      <div class="form-group">
+        <label for="inq-message">Project Details</label>
+        <textarea id="inq-message" rows="4"
+          placeholder="Briefly describe your site, roof footprint, or requirements..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+    </form>
+  </div>
+
+  <!-- Product Comparison Modal -->
+  <div class="modal" id="comparison-modal">
+    <div class="modal-overlay" id="comparison-modal-overlay"></div>
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="gradient-text">Product Specification Comparison</h3>
+        <button class="modal-close" id="comparison-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table" id="comparison-table">
+          <!-- Dynamically generated in app.js -->
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Popup -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close-btn">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged Project View" class="lightbox-img" id="lightbox-img">
+    </div>
+  </div>
+
+  <!-- Dependency Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Application Modules -->
+  <script src="three-scenes.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
