@@ -48,7 +48,7 @@
       <!-- Desktop Nav -->
       <ul class="nav-links">
         <li><a href="#/home" data-link="home">Home</a></li>
-        <li><a href="#/home2" data-link="home2">Commercial</a></li>
+        <li><a href="#/commercial" data-link="commercial">Commercial</a></li>
         <li><a href="#/about" data-link="about">About</a></li>
         <li><a href="#/products" data-link="products">Products</a></li>
         <li><a href="#/guide" data-link="guide">Guide</a></li>
@@ -94,7 +94,7 @@
       <li><a href="#/home" data-link="home"
           style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="home"
             style="width: 20px; height: 20px;"></i> Home</a></li>
-      <li><a href="#/home2" data-link="home2"
+      <li><a href="#/commercial" data-link="commercial"
           style="display: flex; align-items: center; gap: 12px; font-size: 1.25rem;"><i data-lucide="building-2"
             style="width: 20px; height: 20px;"></i> Commercial Focus</a></li>
       <li><a href="#/about" data-link="about"
@@ -142,39 +142,6 @@
       <button class="btn btn-primary open-inquiry" id="drawer-inquiry-btn" style="width: 100%; border-radius: 20px; font-weight: var(--fw-btn);">Inquire Now</button>
     </div>
 
-    <!-- Embedded Mobile/Tablet Consultation Form -->
-    <div
-      style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
-      <h4 class="gradient-text"
-        style="font-family: var(--font-heading); font-weight: var(--fw-h3); font-size: 1.1rem; line-height: 1.2; display: flex; align-items: center; gap: 8px;">
-        <i data-lucide="file-text" style="width: 18px; height: 18px; color: var(--primary);"></i> In-Drawer Consultation
-      </h4>
-      <form id="drawer-inquiry-form"
-        onsubmit="event.preventDefault(); alert('Consultation request received! Our engineering team will contact you within 2 hours.'); document.getElementById('nav-drawer').classList.remove('open'); document.getElementById('drawer-overlay').classList.remove('open'); this.reset();">
-        <div class="form-group" style="margin-bottom: 0.8rem;">
-          <label for="drw-name" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Full Name</label>
-          <input type="text" id="drw-name" required placeholder="Alice Vance"
-            style="padding: 0.6rem 0.8rem; font-size: 0.85rem;">
-        </div>
-        <div class="form-group" style="margin-bottom: 0.8rem;">
-          <label for="drw-email" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Email Address</label>
-          <input type="email" id="drw-email" required placeholder="alice@example.com"
-            style="padding: 0.6rem 0.8rem; font-size: 0.85rem;">
-        </div>
-        <div class="form-group" style="margin-bottom: 1rem;">
-          <label for="drw-scope" style="font-size: 0.8rem; margin-bottom: 0.25rem;">Project Scope</label>
-          <select id="drw-scope"
-            style="padding: 0.6rem 0.8rem; font-size: 0.85rem; width: 100%; border: 1px solid var(--border-color); background-color: var(--bg-primary); color: var(--text-primary); border-radius: 8px;">
-            <option value="residential">Residential Villa</option>
-            <option value="commercial">Commercial Development</option>
-            <option value="agricultural">Agricultural Storage</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary"
-          style="width: 100%; padding: 0.6rem 1rem; font-size: 0.85rem; border-radius: 20px;">Submit
-          Consultation</button>
-      </form>
-    </div>
   </nav>
 
   <!-- Dynamic Views Injector Shell -->

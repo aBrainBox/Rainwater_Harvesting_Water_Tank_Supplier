@@ -10,8 +10,8 @@ const Views = {};
 Views.home = () => {
   return `
     <!-- S1: HERO SECTION -->
-    <section class="section reveal-fade" style="padding: 0; min-height: 100vh; display: flex; align-items: center; background: linear-gradient(rgba(9, 13, 22, 0.75), rgba(9, 13, 22, 0.9)), url('assets/hero_bg.png') no-repeat center center/cover;">
-      <div class="container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-lg); align-items: center; padding-top: 100px; padding-bottom: 80px;">
+    <section class="section reveal-fade hero-home" style="background: linear-gradient(rgba(9, 13, 22, 0.75), rgba(9, 13, 22, 0.9)), url('assets/hero_bg.png') no-repeat center center/cover;">
+      <div class="container hero-container">
         <div class="hero-left reveal-up">
           <span class="card-tag" style="font-size: 1rem; color: #10b981; font-weight: var(--fw-btn);">SUSTAINABLE DOMESTIC LIVING</span>
           <h1 style="color: #ffffff; margin: 1rem 0; font-weight: var(--fw-h1); line-height: 1.1;">Architectural Rainwater <br><span class="gradient-text">Harvesting for Estates</span></h1>
@@ -26,7 +26,7 @@ Views.home = () => {
         
         <!-- Interactive 3D Canvas Area -->
         <div class="hero-right reveal-up" style="position: relative; height: 480px; width: 100%; display: flex; align-items: center; justify-content: center;">
-          <div class="glass" style="position: absolute; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+          <div class="glass always-dark-card" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
             <div style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size:0.85rem; font-weight:var(--fw-nav); color: var(--text-tertiary);">3D CONSERVATION SIMULATION</span>
               <span style="display: flex; align-items: center; gap: 6px; font-size:0.8rem; font-weight: var(--fw-nav); color: var(--primary);">
@@ -44,7 +44,7 @@ Views.home = () => {
 
     <!-- S2: ECO TRUST CERTIFICATIONS BANNER -->
     <section class="section" style="background-color: var(--bg-secondary); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border-color);">
-      <div class="container" style="display: flex; justify-content: space-around; align-items: center; gap: 2rem; flex-wrap: wrap; opacity: 0.6;">
+      <div class="container" style="display: flex; justify-content: space-around; align-items: center; gap: 2rem; flex-wrap: wrap; opacity: 0.85;">
         <span style="font-family: var(--font-heading); font-weight: var(--fw-h4-h6); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--text-tertiary);">COMPLIANCE LABELS</span>
         <div style="display: flex; align-items: center; gap: 8px; font-weight: var(--fw-body);"><i data-lucide="award" style="color: var(--primary);"></i> <span>Potable Certified</span></div>
         <div style="display: flex; align-items: center; gap: 8px; font-weight: var(--fw-body);"><i data-lucide="shield" style="color: var(--primary);"></i> <span>ISO 9001 QA</span></div>
@@ -263,14 +263,14 @@ Views.home = () => {
 // --------------------------------------------------------------------------
 // 2. HOME 2 VIEW (Commercial Focus) - 7 Sections
 // --------------------------------------------------------------------------
-Views.home2 = () => {
+Views.commercial = () => {
   return `
     <!-- S1: INDUSTRIAL ENTERPRISE HERO -->
     <section class="h2-hero-section reveal-fade" style="padding: 0;">
       <div class="container h2-hero-grid">
         <!-- Left Column: SCADA Telemetry Console -->
         <div class="hero-left reveal-up" style="position: relative; height: 500px; width: 100%; display: flex; flex-direction: column;">
-          <div class="glass" style="width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+          <div class="glass always-dark-card" style="width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
             <!-- Console Header -->
             <div style="padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: rgba(9, 13, 22, 0.455);">
               <span style="font-size: 0.8rem; font-weight: var(--fw-nav); color: var(--accent); display: flex; align-items: center; gap: 8px; text-transform: uppercase;">
@@ -285,7 +285,7 @@ Views.home2 = () => {
             <div style="flex-grow: 1; display: grid; grid-template-columns: 2fr 1fr; height: calc(100% - 90px);">
               <!-- 3D Area -->
               <div style="position: relative; width: 100%; height: 100%; cursor: grab;">
-                <div id="home2-3d-canvas" style="width: 100%; height: 100%;"></div>
+                <div id="commercial-3d-canvas" style="width: 100%; height: 100%;"></div>
                 <!-- Interactive instructions overlay -->
                 <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; color: #94a3b8; font-weight: var(--fw-body); pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
                   Drag model to rotate
@@ -522,7 +522,7 @@ Views.home2 = () => {
           <span class="card-tag" style="color:var(--accent); font-weight: var(--fw-btn);">Corporate Procurement</span>
           <h2 style="color:white; font-weight: var(--fw-h2);">Submit Industrial RFP Scope</h2>
         </div>
-        <form class="glass reveal-up" style="padding: 2.5rem; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" onsubmit="event.preventDefault(); alert('RFP scope received. An asset engineer will call you in 2 hours.'); this.reset();">
+        <form class="glass reveal-up rfp-form always-dark-card" style="padding: 2.5rem; border-radius: 16px;" onsubmit="event.preventDefault(); alert('RFP scope received. An asset engineer will call you in 2 hours.'); this.reset();">
           <div class="form-group" style="grid-column: span 1;">
             <label style="color:white; font-weight: var(--fw-body);">Corporate Name</label>
             <input type="text" required placeholder="e.g. Apex Holdings">
@@ -557,8 +557,8 @@ Views.about = () => {
             AQUAVELT is an international ecological engineering corporation. We build elite architectural water preservation systems that combine premium luxury designs with long-term ecological responsibility.
           </p>
         </div>
-        <div class="reveal-up" style="position: relative; height: 380px; display:flex; align-items:center; justify-content:center;">
-          <div class="glass" style="width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="reveal-up about-3d-wrapper" style="position: relative; height: 380px; width: 100%;">
+          <div class="glass" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
             <div style="padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border-color); font-size:0.8rem; color: var(--text-tertiary); text-transform: uppercase;">
               Eco conservation element
             </div>
@@ -758,14 +758,14 @@ Views.about = () => {
 Views.products = (params) => {
   return `
     <!-- S1: SEARCH & FILTERS HEADER -->
-    <section class="section reveal-fade" style="padding-top:140px; padding-bottom:60px;">
+    <section class="section reveal-fade products-hero-section">
       <div class="container">
-        <div style="display:flex; justify-content:between; align-items:flex-end; flex-wrap:wrap; gap: 2rem; margin-bottom: var(--space-md);">
+        <div class="products-hero-row" style="display:flex; justify-content:between; align-items:flex-end; flex-wrap:wrap; gap: 2rem; margin-bottom: var(--space-md);">
           <div style="flex-grow:1;">
             <span class="card-tag">AQUAVELT CATALOG</span>
             <h1 style="margin-top:0.5rem;">Precision Storage & <br><span class="gradient-text">Harvesting Systems</span></h1>
           </div>
-          <div style="width: 100%; max-width: 380px; position:relative;">
+          <div class="products-search-container" style="width: 100%; max-width: 380px; position:relative;">
             <input type="text" id="product-search" placeholder="Search catalog..." style="width: 100%; padding:0.8rem 1rem 0.8rem 2.8rem; border-radius:30px; border:1px solid var(--border-color); background-color:var(--bg-secondary); color:var(--text-primary); outline:none; font-family:var(--font-body); font-size:0.95rem;">
             <i data-lucide="search" style="position:absolute; left: 1rem; top:50%; transform:translateY(-50%); width: 18px; color:var(--text-tertiary);"></i>
           </div>
@@ -817,7 +817,7 @@ Views.products = (params) => {
             </div>
           </div>
           <div class="glass" style="height: 400px; width:100%; border-radius: 20px; overflow:hidden; position:relative; display:flex; flex-direction:column;">
-            <div id="capacity-3d-canvas" style="flex-grow: 1; cursor: grab;"></div>
+            <div id="capacity-3d-canvas" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: grab;"></div>
           </div>
         </div>
       </div>
@@ -987,7 +987,7 @@ Views.products = (params) => {
           <!-- Product Card 7 -->
           <div class="card product-card" data-category="accessories">
             <div class="card-img-wrapper">
-              <img src="assets/product_showcase.png" alt="Filter Accessories">
+              <img src="assets/h2_spec1.png" alt="Filter Accessories">
             </div>
             <div class="card-body">
               <span class="card-tag">Accessories</span>
@@ -1128,7 +1128,7 @@ Views.products = (params) => {
           <span class="card-tag">Special Pricing</span>
           <h2>Request Volume Contractor Quote</h2>
         </div>
-        <form class="glass reveal-up" style="padding: 2.5rem; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" onsubmit="event.preventDefault(); alert('Quotation request successfully logged. An estimator will contact you within 3 hours.'); this.reset();">
+        <form class="glass reveal-up rfp-form" style="padding: 2.5rem; border-radius: 16px;" onsubmit="event.preventDefault(); alert('Quotation request successfully logged. An estimator will contact you within 3 hours.'); this.reset();">
           <div class="form-group" style="grid-column: span 1;">
             <label>Developer Company</label>
             <input type="text" required placeholder="e.g. Green Villa Builders">
@@ -1159,7 +1159,7 @@ Views.products = (params) => {
 Views.guide = () => {
   return `
     <!-- S1: HYDROLOGY OPENING HERO -->
-    <section class="section reveal-fade" style="padding-top:140px; padding-bottom:60px;">
+    <section class="section reveal-fade guide-hero-section">
       <div class="container hero-grid">
         <div class="reveal-up">
           <span class="card-tag" style="font-size: 1rem; color: var(--primary); font-weight: var(--fw-btn);">Technical Manual</span>
@@ -1174,8 +1174,8 @@ Views.guide = () => {
         </div>
 
         <!-- Right Column: Hydrological Schematic Card -->
-        <div class="reveal-up" style="position: relative; height: 380px; width: 100%; display: flex; align-items: center; justify-content: center;">
-          <div class="glass" style="position: absolute; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="reveal-up guide-card-wrapper" style="position: relative; height: 380px; width: 100%; display: flex; align-items: center; justify-content: center;">
+          <div class="glass" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
             <div style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size:0.85rem; font-weight:var(--fw-nav); color: var(--text-tertiary); letter-spacing: 0.05em;">HYDROLOGICAL SYSTEM</span>
               <span style="display: flex; align-items: center; gap: 6px; font-size:0.8rem; font-weight: var(--fw-nav); color: var(--primary);">
@@ -1201,21 +1201,21 @@ Views.guide = () => {
             <h3 style="font-weight:var(--fw-h3); margin-bottom: 0.5rem;" class="gradient-text">The Harvesting Loop</h3>
             
             <div style="display:flex; flex-direction:column; gap:1.25rem;">
-              <div style="display:flex; gap:1.25rem;">
+              <div class="guide-point-row" style="display:flex; gap:1.25rem;">
                 <div style="background-color: var(--primary-light); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">1</div>
                 <div>
                   <h4 style="font-weight:var(--fw-h4-h6); margin-bottom:0.25rem;">1. Catchment Collection</h4>
                   <p style="font-size:0.85rem; color:var(--text-secondary);">Rain falls onto premium architectural roof tiles, flowing down targeted channels.</p>
                 </div>
               </div>
-              <div style="display:flex; gap:1.25rem;">
+              <div class="guide-point-row" style="display:flex; gap:1.25rem;">
                 <div style="background-color: var(--accent-light); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0;">2</div>
                 <div>
                   <h4 style="font-weight:var(--fw-h4-h6); margin-bottom:0.25rem;">2. First Flush Vortex Filter</h4>
                   <p style="font-size:0.85rem; color:var(--text-secondary);">The initial wash containing roof sediment is automatically diverted.</p>
                 </div>
               </div>
-              <div style="display:flex; gap:1.25rem;">
+              <div class="guide-point-row" style="display:flex; gap:1.25rem;">
                 <div style="background-color: var(--primary-light); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">3</div>
                 <div>
                   <h4 style="font-weight:var(--fw-h4-h6); margin-bottom:0.25rem;">3. Tank Reservoir Storage</h4>
@@ -1361,7 +1361,7 @@ Views.guide = () => {
 Views.gallery = () => {
   return `
     <!-- S1: MASONRY PROJECTS PORTFOLIO GRID -->
-    <section class="section reveal-fade" style="padding-top:140px; padding-bottom:60px;">
+    <section class="section reveal-fade gallery-hero-section">
       <div class="container">
         <div style="text-align: center; margin-bottom: var(--space-lg);" class="reveal-up">
           <span class="card-tag">Showcase portfolio</span>
@@ -1511,7 +1511,7 @@ Views.gallery = () => {
         </div>
         <div class="reveal-up">
           <!-- Stylized Video Cover -->
-          <div class="glass" style="height: 240px; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border-color); background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/project_commercial.png') no-repeat center center/cover;" onclick="alert('Simulated: Video tutorial starting to load...')">
+          <div class="glass" style="width: 100%; height: 240px; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border-color); background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/project_commercial.png') no-repeat center center/cover;" onclick="alert('Simulated: Video tutorial starting to load...')">
             <div style="background-color: var(--primary); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: var(--shadow-lg);">
               <i data-lucide="play" style="fill: currentColor; margin-left: 4px;"></i>
             </div>
@@ -1548,7 +1548,7 @@ Views.gallery = () => {
 Views.contact = () => {
   return `
     <!-- S1: GLOBAL OFFICE LOCATOR HERO -->
-    <section class="section reveal-fade" style="padding-top:140px; padding-bottom:60px;">
+    <section class="section reveal-fade contact-hero-section">
       <div class="container" style="display: grid; grid-template-columns: 1.12fr 1fr; gap: var(--space-lg); align-items: start;">
         <div class="reveal-up">
           <span class="card-tag">Get in Touch</span>
@@ -1592,8 +1592,8 @@ Views.contact = () => {
           </div>
         </div>
 
-        <div class="reveal-up" style="display:flex; flex-direction:column; gap: var(--space-md);">
-          <div class="glass" style="height: 350px; border-radius: 20px; overflow:hidden; position:relative; display:flex; flex-direction:column;">
+        <div class="reveal-up" style="display:flex; flex-direction:column; gap: var(--space-md); width: 100%;">
+          <div class="glass" style="width: 100%; height: 350px; border-radius: 20px; overflow:hidden; position:relative; display:flex; flex-direction:column;">
             <div id="contact-3d-canvas" style="flex-grow:1; cursor:grab;"></div>
           </div>
         </div>

@@ -38,8 +38,8 @@
   --bg-tertiary: #f1f5f9;
   
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-tertiary: #64748b;
+  --text-secondary: #1e293b; /* Darker, high contrast text color */
+  --text-tertiary: #475569;   /* Darker, high contrast text color */
   
   --primary: #059669; /* Deep Premium Emerald */
   --primary-hover: #047857;
@@ -93,6 +93,26 @@
   
   --nav-bg: rgba(9, 13, 22, 0.8);
   --card-bg: #0f1626;
+}
+
+/* --- Keep Specific Telemetry/3D Cards Dark in Light Theme --- */
+.always-dark-card {
+  --bg-primary: #090d16 !important;
+  --bg-secondary: #0f1626 !important;
+  --bg-tertiary: #172033 !important;
+  
+  --text-primary: #f8fafc !important;
+  --text-secondary: #cbd5e1 !important;
+  --text-tertiary: #94a3b8 !important;
+  
+  --border-color: rgba(248, 250, 252, 0.08) !important;
+  
+  --glass-bg: rgba(15, 22, 38, 0.75) !important;
+  --glass-border: rgba(255, 255, 255, 0.05) !important;
+  
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
 }
 
 /* --- Base Resets & Global Styles --- */
@@ -170,6 +190,22 @@ a {
 .section {
   padding: var(--space-xl) 0;
   position: relative;
+}
+
+.hero-home {
+  padding: 0 !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 80px;
 }
 
 /* --- Dynamic Glassmorphism & Effects --- */
@@ -1023,6 +1059,12 @@ main {
   margin-bottom: 1.25rem;
 }
 
+.rfp-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
 .form-group label {
   display: block;
   font-weight: var(--fw-btn);
@@ -1196,6 +1238,38 @@ main {
   .menu-toggle {
     display: block;
   }
+  .hero-home {
+    min-height: auto !important;
+    display: block !important;
+    padding-top: 100px !important;
+    padding-bottom: 40px !important;
+  }
+  .hero-container {
+    grid-template-columns: 1fr !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: var(--space-md) !important;
+  }
+  .hero-right {
+    height: 340px !important;
+  }
+  .h2-hero-section {
+    min-height: auto !important;
+    display: block !important;
+    padding-top: 20px !important;
+    padding-bottom: 60px !important;
+  }
+  .container.h2-hero-grid {
+    padding-top: 100px !important;
+    padding-bottom: 40px !important;
+  }
+  .card-body .btn {
+    align-self: center !important;
+  }
+  .card-body > div[style*="width: 48px"],
+  .card-body > div[style*="width:48px"] {
+    align-self: center !important;
+  }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-md);
@@ -1240,6 +1314,7 @@ main {
     gap: 1rem;
     text-align: center;
   }
+
   /* inquiry-panel full width override removed on mobile to keep modal form centered and neat */
 }
 
@@ -1602,9 +1677,9 @@ main {
     justify-content: center !important;
   }
 
-  /* Support for category filter buttons and general inline flex styling */
-  .section div[style*="display: flex"],
-  .section div[style*="display:flex"] {
+  /* Support for category filter buttons and general inline flex styling (excluding vertical columns) */
+  .section div[style*="display: flex"]:not([style*="flex-direction: column"]):not([style*="flex-direction:column"]),
+  .section div[style*="display:flex"]:not([style*="flex-direction: column"]):not([style*="flex-direction:column"]) {
     flex-wrap: wrap !important;
     gap: 0.75rem !important;
   }
@@ -1664,6 +1739,87 @@ main {
   /* Ensure card action buttons and grid items stack cleanly on narrow widths */
   .card-body {
     padding: 1.25rem !important;
+  }
+}
+
+/* --- Legibility & Theme Safety Option Colorings --- */
+select option {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Guide page harvesting loop alignment fix --- */
+.guide-point-row {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.guide-point-row h4,
+.guide-point-row p {
+  text-align: left !important;
+}
+
+/* --- Tablet/Mobile Responsive Spacing & Scaling Overrides --- */
+@media (max-width: 1024px) {
+  .products-hero-section,
+  .guide-hero-section,
+  .gallery-hero-section,
+  .contact-hero-section {
+    padding-top: 100px !important;
+    padding-bottom: 30px !important;
+  }
+
+  .products-hero-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 1.5rem !important;
+  }
+  .products-hero-row > div {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .products-search-container {
+    margin: 0 auto !important;
+  }
+  .products-hero-section .card-tag {
+    align-self: center !important;
+    text-align: center !important;
+    display: inline-block !important;
+  }
+
+  .about-3d-wrapper {
+    height: 300px !important;
+  }
+  .guide-card-wrapper {
+    height: 300px !important;
+  }
+
+  /* Form layouts stack one-by-one under mobile/tablet viewports */
+  .rfp-form {
+    grid-template-columns: 1fr !important;
+  }
+  .rfp-form .form-group,
+  .rfp-form button {
+    grid-column: span 1 !important;
+  }
+
+  /* Override global centering for guide point rows to keep left-aligned */
+  .section div.guide-point-row[style*="display: flex"],
+  .section div.guide-point-row[style*="display:flex"],
+  main div.guide-point-row[style*="display: flex"],
+  main div.guide-point-row[style*="display:flex"] {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .section div.guide-point-row h4,
+  .section div.guide-point-row p,
+  main div.guide-point-row h4,
+  main div.guide-point-row p {
+    text-align: left !important;
   }
 }
 

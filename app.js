@@ -20,7 +20,7 @@ const SEO_CONFIG = {
     title: "AQUAVELT | Ultra-Premium Rainwater Harvesting & Solutions",
     description: "Experience the pinnacle of sustainable water engineering. Premium architectural rainwater harvesting systems and heavy-duty water tanks built for 2026."
   },
-  home2: {
+  commercial: {
     title: "AQUAVELT | Commercial Water Storage & Systems",
     description: "High-performance commercial rainwater harvesting, industrial engineering solutions, and ROI sustainability models for premium developers."
   },
@@ -343,8 +343,8 @@ function executeViewScripts(view, params) {
       ThreeScenes.initHeroScene("hero-3d-canvas");
       initStatsCounters();
       break;
-    case "home2":
-      ThreeScenes.initCommercialHeroScene("home2-3d-canvas");
+    case "commercial":
+      ThreeScenes.initCommercialHeroScene("commercial-3d-canvas");
       initSavingsSimulator();
       break;
     case "about":

@@ -38,16 +38,28 @@ const ThreeScenes = {
     pointLight.position.set(0, 0, 2);
     scene.add(pointLight);
 
-    // Handle Resize
-    const resizeHandler = () => {
+    // Handle Resize using ResizeObserver
+    const resizeHandler = new ResizeObserver(() => {
       if (!container || !renderer || !camera) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
-      camera.aspect = w / h;
+      if (w === 0 || h === 0) return;
+      
+      const aspect = w / h;
+      camera.aspect = aspect;
+      
+      // Dynamically adjust Z position to prevent 3D model clipping on narrow viewports
+      const baseZ = camera.userData.baseZ || camera.position.z;
+      if (aspect < 1.2) {
+        camera.position.z = baseZ * (1.2 / aspect);
+      } else {
+        camera.position.z = baseZ;
+      }
+      
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-    };
-    window.addEventListener("resize", resizeHandler);
+    });
+    resizeHandler.observe(container);
 
     return { scene, camera, renderer, container, pointLight, resizeHandler };
   },
@@ -61,6 +73,7 @@ const ThreeScenes = {
 
     const { scene, camera, renderer, container, resizeHandler } = bp;
     camera.position.set(0, 0, 7);
+    camera.userData.baseZ = 7;
 
     // Tank Group (For mouse-tilt control)
     const tankGroup = new THREE.Group();
@@ -209,6 +222,7 @@ const ThreeScenes = {
 
     const { scene, camera, renderer, container, resizeHandler } = bp;
     camera.position.set(0, 0, 8);
+    camera.userData.baseZ = 8;
 
     const group = new THREE.Group();
     scene.add(group);
@@ -358,6 +372,7 @@ const ThreeScenes = {
 
     const { scene, camera, renderer, container, pointLight, resizeHandler } = bp;
     camera.position.set(0, 0, 6);
+    camera.userData.baseZ = 6;
 
     // Render an organic shape (glowing pulsing morphing droplet)
     const geometry = new THREE.IcosahedronGeometry(1.8, 4);
@@ -368,11 +383,12 @@ const ThreeScenes = {
 
     const material = new THREE.MeshStandardMaterial({
       color: 0x10b981,
-      roughness: 0.1,
-      metalness: 0.9,
+      emissive: 0x059669,
+      roughness: 0.5,
+      metalness: 0.1,
       wireframe: true,
       transparent: true,
-      opacity: 0.45
+      opacity: 0.8
     });
 
     const blob = new THREE.Mesh(geometry, material);
@@ -448,6 +464,7 @@ const ThreeScenes = {
 
     const { scene, camera, renderer, container, resizeHandler } = bp;
     camera.position.set(0, 0, 5.5);
+    camera.userData.baseZ = 5.5;
 
     const globeGroup = new THREE.Group();
     scene.add(globeGroup);
@@ -455,10 +472,12 @@ const ThreeScenes = {
     // Sphere representation
     const globeGeo = new THREE.SphereGeometry(2.0, 32, 32);
     const globeMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
+      color: 0x10b981,
+      emissive: 0x059669,
+      emissiveIntensity: 0.2,
       wireframe: true,
       transparent: true,
-      opacity: 0.18
+      opacity: 0.35
     });
     const globe = new THREE.Mesh(globeGeo, globeMat);
     globeGroup.add(globe);
@@ -572,6 +591,7 @@ const ThreeScenes = {
 
     const { scene, camera, renderer, container, resizeHandler } = bp;
     camera.position.set(0, 0, 7.5);
+    camera.userData.baseZ = 7.5;
 
     const group = new THREE.Group();
     scene.add(group);
@@ -579,8 +599,8 @@ const ThreeScenes = {
     // Corrugated Steel Panel material (Industrial Zinc style)
     const tankMat = new THREE.MeshStandardMaterial({
       color: 0x64748b, // slate grey zinc steel
-      roughness: 0.15,
-      metalness: 0.95
+      roughness: 0.3,
+      metalness: 0.6
     });
 
     const pipeMat = new THREE.MeshStandardMaterial({
@@ -728,9 +748,9 @@ const ThreeScenes = {
           cancelAnimationFrame(inst.animId);
         }
         
-        // Remove resize handlers
+        // Remove resize observers
         if (inst.resizeHandler) {
-          window.removeEventListener("resize", inst.resizeHandler);
+          inst.resizeHandler.disconnect();
         }
 
         // Dispose specific geometries/materials
