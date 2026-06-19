@@ -429,6 +429,15 @@ header.scrolled {
   font-family: var(--font-heading);
   font-weight: var(--fw-h3);
   font-size: 1.5rem;
+  color: var(--text-primary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-flex;
+}
+
+.drawer-links a:hover,
+.drawer-links a.active {
+  color: var(--primary);
+  transform: translateX(6px);
 }
 
 /* --- Premium Buttons --- */
@@ -1630,6 +1639,10 @@ main {
   main *[style*="display:grid"] {
     grid-template-columns: 1fr !important;
     gap: var(--space-md) !important;
+  }
+
+  .card-body .btn {
+    align-self: center !important;
   }
 
   /* Center headings, paragraph copy, tags, and text globally in all sections */

@@ -81,24 +81,33 @@ const ThreeScenes = {
 
     // 1. Tank Glass Outer Shell
     const shellGeo = new THREE.CylinderGeometry(1.5, 1.5, 3.8, 32, 1, true);
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    
     const shellMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x334155 : 0xcbd5e1,
+      color: 0x475569, // Neutral slate grey glass
       roughness: 0.1,
       metalness: 0.9,
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.2, // glass transparency
       side: THREE.DoubleSide
     });
     const shellMesh = new THREE.Mesh(shellGeo, shellMat);
     tankGroup.add(shellMesh);
 
+    // 1b. Structural Wireframe Overlay (Glowing Emerald Green Cage)
+    const wireframeGeo = new THREE.CylinderGeometry(1.505, 1.505, 3.8, 16, 6, true);
+    const wireframeMat = new THREE.MeshBasicMaterial({
+      color: 0x10b981, // Glowing Emerald
+      wireframe: true,
+      transparent: true,
+      opacity: 0.45
+    });
+    const wireframeMesh = new THREE.Mesh(wireframeGeo, wireframeMat);
+    tankGroup.add(wireframeMesh);
+
     // 2. Tank Cap and Base
     const capGeo = new THREE.CylinderGeometry(1.52, 1.52, 0.2, 32);
     const capMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x0f172a : 0x64748b,
-      roughness: 0.3,
+      color: 0x334155, // Metallic slate gray cap
+      roughness: 0.2,
       metalness: 0.8
     });
     
@@ -109,6 +118,22 @@ const ThreeScenes = {
     
     tankGroup.add(topCap);
     tankGroup.add(bottomCap);
+
+    // 2b. Cap Wireframe details (creates high-tech grid highlights)
+    const capWireGeo = new THREE.CylinderGeometry(1.525, 1.525, 0.2, 16, 1);
+    const capWireMat = new THREE.MeshBasicMaterial({
+      color: 0x10b981,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.35
+    });
+    const topCapWire = new THREE.Mesh(capWireGeo, capWireMat);
+    topCapWire.position.y = 1.95;
+    const bottomCapWire = new THREE.Mesh(capWireGeo, capWireMat);
+    bottomCapWire.position.y = -1.95;
+    
+    tankGroup.add(topCapWire);
+    tankGroup.add(bottomCapWire);
 
     // 3. Inner Liquid Cylinder
     const waterGeo = new THREE.CylinderGeometry(1.45, 1.45, 2.6, 32);
@@ -199,8 +224,12 @@ const ThreeScenes = {
         container.removeEventListener("mousemove", onMouseMove);
         shellGeo.dispose();
         shellMat.dispose();
+        wireframeGeo.dispose();
+        wireframeMat.dispose();
         capGeo.dispose();
         capMat.dispose();
+        capWireGeo.dispose();
+        capWireMat.dispose();
         waterGeo.dispose();
         waterMat.dispose();
         particleGeo.dispose();
@@ -216,6 +245,11 @@ const ThreeScenes = {
   waterModel: null,
   capacityGroup: null,
 
+  capacityShellMat: null,
+  capacityRingMat: null,
+  capacityWireMat: null,
+  capacityWaterMat: null,
+
   initCapacityScene(containerId) {
     const bp = this.createSceneBoilerplate(containerId);
     if (!bp) return;
@@ -228,21 +262,39 @@ const ThreeScenes = {
     scene.add(group);
     this.capacityGroup = group;
 
-    // Create initial generic cylindrical shells
-    const shellMat = new THREE.MeshStandardMaterial({
+    // Create reused materials to avoid massive memory leaks
+    this.capacityShellMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
       roughness: 0.1,
       metalness: 0.8,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.25,
       side: THREE.DoubleSide
     });
     
-    // Dynamic steel rib outline rings to look premium and architectural
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, metalness: 0.9 });
+    this.capacityRingMat = new THREE.MeshStandardMaterial({
+      color: 0x059669,
+      roughness: 0.3,
+      metalness: 0.9
+    });
+
+    this.capacityWireMat = new THREE.MeshBasicMaterial({
+      color: 0x059669, // Glowing Emerald Green structural grid outline
+      wireframe: true,
+      transparent: true,
+      opacity: 0.4
+    });
+
+    this.capacityWaterMat = new THREE.MeshStandardMaterial({
+      color: 0x0ea5e9,
+      roughness: 0.1,
+      metalness: 0.3,
+      transparent: true,
+      opacity: 0.7
+    });
 
     // Initial meshes
-    this.rebuildCapacityMesh(1.5, 3.0, shellMat, ringMat);
+    this.rebuildCapacityMesh(1.5, 3.0);
 
     // Mouse control rotation
     let isDragging = false;
@@ -285,8 +337,10 @@ const ThreeScenes = {
         container.removeEventListener("mousedown", onMouseDown);
         container.removeEventListener("mousemove", onMouseMove);
         window.removeEventListener("mouseup", onMouseUp);
-        shellMat.dispose();
-        ringMat.dispose();
+        if (this.capacityShellMat) { this.capacityShellMat.dispose(); this.capacityShellMat = null; }
+        if (this.capacityRingMat) { this.capacityRingMat.dispose(); this.capacityRingMat = null; }
+        if (this.capacityWireMat) { this.capacityWireMat.dispose(); this.capacityWireMat = null; }
+        if (this.capacityWaterMat) { this.capacityWaterMat.dispose(); this.capacityWaterMat = null; }
         this.disposeCapacityMeshes();
       }
     });
@@ -302,19 +356,24 @@ const ThreeScenes = {
     }
   },
 
-  rebuildCapacityMesh(r, h, shellMat, ringMat) {
+  rebuildCapacityMesh(r, h) {
     this.disposeCapacityMeshes();
 
     // 1. Tank Glass Outer Shell
     const shellGeo = new THREE.CylinderGeometry(r, r, h, 32, 1, true);
-    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+    const shellMesh = new THREE.Mesh(shellGeo, this.capacityShellMat);
     this.capacityGroup.add(shellMesh);
+
+    // 1b. Tank Outer Wireframe (glowing structural grid cage)
+    const wireGeo = new THREE.CylinderGeometry(r + 0.005, r + 0.005, h, 16, 6, true);
+    const wireMesh = new THREE.Mesh(wireGeo, this.capacityWireMat);
+    this.capacityGroup.add(wireMesh);
 
     // 2. Base Cap and Top Cap
     const capGeo = new THREE.CylinderGeometry(r + 0.02, r + 0.02, 0.15, 32);
-    const topCap = new THREE.Mesh(capGeo, ringMat);
+    const topCap = new THREE.Mesh(capGeo, this.capacityRingMat);
     topCap.position.y = h / 2;
-    const bottomCap = new THREE.Mesh(capGeo, ringMat);
+    const bottomCap = new THREE.Mesh(capGeo, this.capacityRingMat);
     bottomCap.position.y = -h / 2;
 
     this.capacityGroup.add(topCap);
@@ -323,14 +382,7 @@ const ThreeScenes = {
     // 3. Inner Liquid Plane (Filled to 75% height)
     const waterHeight = h * 0.75;
     const waterGeo = new THREE.CylinderGeometry(r - 0.04, r - 0.04, waterHeight, 32);
-    const waterMat = new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9,
-      roughness: 0.1,
-      metalness: 0.3,
-      transparent: true,
-      opacity: 0.7
-    });
-    const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+    const waterMesh = new THREE.Mesh(waterGeo, this.capacityWaterMat);
     // position base at bottom of tank
     waterMesh.position.y = -h / 2 + waterHeight / 2;
     
@@ -345,22 +397,7 @@ const ThreeScenes = {
     const glRadius = (radius / 4.0) * 1.8;
     const glHeight = (height / 10.0) * 4.0;
 
-    const shellMat = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      roughness: 0.1,
-      metalness: 0.8,
-      transparent: true,
-      opacity: 0.25,
-      side: THREE.DoubleSide
-    });
-    
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0x059669,
-      roughness: 0.3,
-      metalness: 0.9
-    });
-
-    this.rebuildCapacityMesh(glRadius, glHeight, shellMat, ringMat);
+    this.rebuildCapacityMesh(glRadius, glHeight);
   },
 
   // --------------------------------------------------------------------------
@@ -596,11 +633,11 @@ const ThreeScenes = {
     const group = new THREE.Group();
     scene.add(group);
 
-    // Corrugated Steel Panel material (Industrial Zinc style)
+    // Corrugated Steel Panel material (Industrial Zinc style, brighter metallic representation)
     const tankMat = new THREE.MeshStandardMaterial({
-      color: 0x64748b, // slate grey zinc steel
+      color: 0x475569, // slate grey zinc steel
       roughness: 0.3,
-      metalness: 0.6
+      metalness: 0.8
     });
 
     const pipeMat = new THREE.MeshStandardMaterial({
@@ -613,9 +650,25 @@ const ThreeScenes = {
       color: 0x10b981 // glowing green flow indicators
     });
 
+    const tankWireMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, // Glowing Aqua Blue wireframe
+      wireframe: true,
+      transparent: true,
+      opacity: 0.4
+    });
+
+    const pipeWireMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, // Glowing Aqua Blue wireframe for pipes
+      wireframe: true,
+      transparent: true,
+      opacity: 0.4
+    });
+
     // Create 3 Tanks side-by-side
     const tankGeo = new THREE.CylinderGeometry(0.8, 0.8, 2.2, 32);
     const capGeo = new THREE.CylinderGeometry(0.82, 0.82, 0.1, 32);
+    const tankWireGeo = new THREE.CylinderGeometry(0.81, 0.81, 2.2, 16, 4, true);
+    const capWireGeo = new THREE.CylinderGeometry(0.83, 0.83, 0.1, 16, 1);
 
     const positions = [-2.2, 0, 2.2];
     const tanks = [];
@@ -625,14 +678,24 @@ const ThreeScenes = {
       tankGroup.position.x = xPos;
 
       const body = new THREE.Mesh(tankGeo, tankMat);
+      const wireframeBody = new THREE.Mesh(tankWireGeo, tankWireMat);
+
       const topCap = new THREE.Mesh(capGeo, pipeMat);
+      const topCapWire = new THREE.Mesh(capWireGeo, pipeWireMat);
       topCap.position.y = 1.15;
+      topCapWire.position.y = 1.15;
+
       const bottomCap = new THREE.Mesh(capGeo, pipeMat);
+      const bottomCapWire = new THREE.Mesh(capWireGeo, pipeWireMat);
       bottomCap.position.y = -1.15;
+      bottomCapWire.position.y = -1.15;
 
       tankGroup.add(body);
+      tankGroup.add(wireframeBody);
       tankGroup.add(topCap);
+      tankGroup.add(topCapWire);
       tankGroup.add(bottomCap);
+      tankGroup.add(bottomCapWire);
 
       group.add(tankGroup);
       tanks.push(tankGroup);
@@ -640,16 +703,28 @@ const ThreeScenes = {
 
     // Connector pipes
     const pipeGeo = new THREE.CylinderGeometry(0.12, 0.12, 2.2, 16);
+    const pipeWireGeo = new THREE.CylinderGeometry(0.125, 0.125, 2.2, 8, 4, true);
+
     const pipe1 = new THREE.Mesh(pipeGeo, pipeMat);
     pipe1.rotation.z = Math.PI / 2;
     pipe1.position.set(-1.1, 0, 0);
+
+    const pipe1Wire = new THREE.Mesh(pipeWireGeo, pipeWireMat);
+    pipe1Wire.rotation.z = Math.PI / 2;
+    pipe1Wire.position.set(-1.1, 0, 0);
 
     const pipe2 = new THREE.Mesh(pipeGeo, pipeMat);
     pipe2.rotation.z = Math.PI / 2;
     pipe2.position.set(1.1, 0, 0);
 
+    const pipe2Wire = new THREE.Mesh(pipeWireGeo, pipeWireMat);
+    pipe2Wire.rotation.z = Math.PI / 2;
+    pipe2Wire.position.set(1.1, 0, 0);
+
     group.add(pipe1);
+    group.add(pipe1Wire);
     group.add(pipe2);
+    group.add(pipe2Wire);
 
     // Flow particles
     const particleCount = 20;
@@ -728,11 +803,16 @@ const ThreeScenes = {
         window.removeEventListener("mouseup", onMouseUp);
         tankGeo.dispose();
         capGeo.dispose();
+        tankWireGeo.dispose();
+        capWireGeo.dispose();
         pipeGeo.dispose();
+        pipeWireGeo.dispose();
         particleGeo.dispose();
         tankMat.dispose();
         pipeMat.dispose();
         glowMat.dispose();
+        tankWireMat.dispose();
+        pipeWireMat.dispose();
       }
     });
   },
