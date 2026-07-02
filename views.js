@@ -409,7 +409,7 @@ Views.commercial = () => {
           </p>
           <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem;">
             <button class="btn btn-primary open-inquiry" style="font-weight: var(--fw-btn);">Request Technical RFP <i data-lucide="file-text"></i></button>
-            <a href="#/products?cat=commercial" class="btn btn-secondary" style="font-weight: var(--fw-btn);">Commercial Catalog</a>
+            <a href="#/products?cat=commercial" class="btn btn-secondary-light" style="font-weight: var(--fw-btn);">Commercial Catalog</a>
           </div>
         </div>
       </div>

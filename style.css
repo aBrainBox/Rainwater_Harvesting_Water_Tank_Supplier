@@ -1471,7 +1471,7 @@ main {
 @media (max-width: 1024px) {
   .h2-hero-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-md);
+    gap: 3rem; /* Increased from var(--space-md) to fix CTA padding issue */
     padding-top: 100px;
     padding-bottom: 60px;
   }
@@ -1484,6 +1484,7 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-bottom: 1rem; /* Added extra padding to separate from next section */
   }
   .h2-hero-grid .hero-right .card-tag {
     align-self: center !important;
