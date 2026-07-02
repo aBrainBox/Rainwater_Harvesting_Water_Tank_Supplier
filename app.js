@@ -792,14 +792,17 @@ function initGalleryPage(params) {
   });
 
   // Lightbox binders
-  document.querySelectorAll(".lightbox-trigger").forEach(img => {
-    img.addEventListener("click", () => {
-      const src = img.getAttribute("src");
+  document.querySelectorAll(".lightbox-trigger").forEach(trigger => {
+    trigger.addEventListener("click", () => {
+      const img = trigger.querySelector("img");
+      const src = img ? img.getAttribute("src") : "";
       const lightbox = document.getElementById("lightbox");
       const lightboxImg = document.getElementById("lightbox-img");
       
-      lightboxImg.setAttribute("src", src);
-      lightbox.classList.add("open");
+      if(src) {
+        lightboxImg.setAttribute("src", src);
+        lightbox.classList.add("open");
+      }
     });
   });
 

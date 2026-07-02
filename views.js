@@ -53,7 +53,78 @@ Views.home = () => {
       </div>
     </section>
 
-    <!-- S3: WATER AUTONOMY SHOWCASE -->
+    <!-- S3: HOMEOWNER HARVESTING JOURNEY (5-STEP PROCESS) -->
+    <section class="section" style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: var(--space-lg);" class="reveal-up">
+          <span class="card-tag">Your Journey</span>
+          <h2>The Complete Rainwater Harvesting Process</h2>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem; max-width: 600px; margin-inline: auto;">
+            From the first drop of rain on your roof to the crystal-clear water flowing through your home, understand how our premium systems work for you.
+          </p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md);" class="reveal-up">
+          <!-- Step 1 -->
+          <div class="glass" style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 140px; position: relative;">
+              <img src="assets/commercial_rooftop_harvesting.png" alt="Roof Collection" style="width: 100%; height: 100%; object-fit: cover;">
+              <div style="position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; background-color: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">1</div>
+            </div>
+            <div style="padding: 1.5rem; text-align: center; flex-grow: 1;">
+              <h4 style="font-weight: var(--fw-h4-h6); margin-bottom: 0.5rem;">Roof Collection</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Rain is cleanly captured from your roof and safely directed into our targeted water channels.</p>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="glass" style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 140px; position: relative;">
+              <img src="assets/product_agricultural.png" alt="Smart Filtration" style="width: 100%; height: 100%; object-fit: cover;">
+              <div style="position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; background-color: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">2</div>
+            </div>
+            <div style="padding: 1.5rem; text-align: center; flex-grow: 1;">
+              <h4 style="font-weight: var(--fw-h4-h6); margin-bottom: 0.5rem;">Smart Filtration</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Advanced vortex filters remove leaves, twigs, and fine debris before water enters the tank.</p>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="glass" style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 140px; position: relative;">
+              <img src="assets/product_underground.png" alt="Secure Storage" style="width: 100%; height: 100%; object-fit: cover;">
+              <div style="position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; background-color: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">3</div>
+            </div>
+            <div style="padding: 1.5rem; text-align: center; flex-grow: 1;">
+              <h4 style="font-weight: var(--fw-h4-h6); margin-bottom: 0.5rem;">Secure Storage</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Your water is stored in UV-protected, microplastic-free tanks that blend into your landscape.</p>
+            </div>
+          </div>
+          <!-- Step 4 -->
+          <div class="glass" style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 140px; position: relative;">
+              <img src="assets/about_manufacturing.png" alt="Seamless Installation" style="width: 100%; height: 100%; object-fit: cover;">
+              <div style="position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; background-color: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">4</div>
+            </div>
+            <div style="padding: 1.5rem; text-align: center; flex-grow: 1;">
+              <h4 style="font-weight: var(--fw-h4-h6); margin-bottom: 0.5rem;">Seamless Installation</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Our certified technicians handle the entire setup, ensuring zero leaks and perfect integration.</p>
+            </div>
+          </div>
+          <!-- Step 5 -->
+          <div class="glass" style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 140px; position: relative;">
+              <img src="assets/project_residential.png" alt="Water Reuse" style="width: 100%; height: 100%; object-fit: cover;">
+              <div style="position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; background-color: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">5</div>
+            </div>
+            <div style="padding: 1.5rem; text-align: center; flex-grow: 1;">
+              <h4 style="font-weight: var(--fw-h4-h6); margin-bottom: 0.5rem;">Water Reuse</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Enjoy long-term benefits with crystal-clear water for your garden, pool, and household usage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: WATER AUTONOMY SHOWCASE -->
     <section class="section" style="background-color: var(--bg-tertiary); border-bottom: 1px solid var(--border-color);">
       <div class="container" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-lg); align-items: center;">
         <div class="reveal-up">
@@ -98,8 +169,8 @@ Views.home = () => {
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); align-items: stretch;" class="reveal-up">
           <div class="glass" style="padding: 2rem; border-radius: 16px; display: flex; gap: 1.5rem; flex-direction: column; height: 100%;">
-            <div style="height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); flex-shrink: 0;">
-              <img src="assets/product_agricultural.png" alt="Vortex Filter Setup" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); flex-shrink: 0;">
+              <img src="assets/vortex_filter.png" alt="Vortex Filter Setup" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div style="display: flex; flex-direction: column; flex-grow: 1;">
               <span style="font-size: 0.8rem; color: var(--primary); font-weight: var(--fw-nav); text-transform: uppercase; display: block; margin-bottom: 0.5rem;">STAGE 1 • HYDRODYNAMIC VORTEX</span>
@@ -111,8 +182,8 @@ Views.home = () => {
           </div>
 
           <div class="glass" style="padding: 2rem; border-radius: 16px; display: flex; gap: 1.5rem; flex-direction: column; height: 100%;">
-            <div style="height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); flex-shrink: 0;">
-              <img src="assets/product_underground.png" alt="Subterranean Storage" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); flex-shrink: 0;">
+              <img src="assets/vault_storage.png" alt="Subterranean Storage" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div style="display: flex; flex-direction: column; flex-grow: 1;">
               <span style="font-size: 0.8rem; color: var(--primary); font-weight: var(--fw-nav); text-transform: uppercase; display: block; margin-bottom: 0.5rem;">STAGE 2 • DISINFECTION & STORAGE</span>
@@ -336,9 +407,9 @@ Views.commercial = () => {
           <p style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 550px; font-weight: var(--fw-body); color: #cbd5e1;">
             High-integrity steel panel reservoirs, telemetry SCADA integrations, and custom foundation engineering for commercial estates.
           </p>
-          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
-            <button class="btn btn-accent open-inquiry" style="font-weight: var(--fw-btn);">Request Technical RFP <i data-lucide="file-text"></i></button>
-            <a href="#/products?cat=commercial" class="btn btn-secondary-light" style="font-weight: var(--fw-btn);">Commercial Catalog</a>
+          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            <button class="btn btn-primary open-inquiry" style="font-weight: var(--fw-btn);">Request Technical RFP <i data-lucide="file-text"></i></button>
+            <a href="#/products?cat=commercial" class="btn btn-secondary" style="font-weight: var(--fw-btn);">Commercial Catalog</a>
           </div>
         </div>
       </div>
@@ -1183,11 +1254,38 @@ Views.guide = () => {
               </span>
             </div>
             <div style="flex-grow: 1; width: 100%; overflow: hidden; position: relative;">
-              <img src="assets/commercial_rooftop_harvesting.png" alt="Rainwater Catchment Loop" style="width: 100%; height: 100%; object-fit: cover;">
+              <img src="assets/h2_spec1.png" alt="Rainwater Catchment Loop" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div style="padding: 1rem; text-align: center; font-size: 0.8rem; font-weight: var(--fw-body); color: var(--text-tertiary); border-top: 1px solid var(--border-color);">
               Rooftop Catchment & Vortex Filtration Flow Integration
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S1.5: HOMEOWNER BASICS -->
+    <section class="section" style="background-color: var(--bg-primary);">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: var(--space-lg);" class="reveal-up">
+          <span class="card-tag">Rainwater 101</span>
+          <h2>Understanding the Basics</h2>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem; max-width: 650px; margin-inline: auto;">
+            Before diving into the technical specifications, it's important to understand how simple and beneficial a rainwater harvesting system can be for your home. It's about capturing free water, cleaning it efficiently, and using it to power your household and garden.
+          </p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-md);" class="reveal-up">
+          <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Why Harvest Rainwater?</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Reduce your reliance on municipal water, lower your utility bills, and ensure you have an eco-friendly backup water supply during restrictions.</p>
+          </div>
+          <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Is it Safe for Home Use?</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Absolutely. Our multi-stage UV and carbon filtration loops purify the collected rain, making it exceptionally clean and safe for irrigation, laundry, and daily use.</p>
+          </div>
+          <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">How Hard is Maintenance?</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Our smart systems are designed for minimal homeowner upkeep. With automated flushing and self-cleaning filters, maintenance is simple and infrequent.</p>
           </div>
         </div>
       </div>
@@ -1392,7 +1490,7 @@ Views.gallery = () => {
           <div class="gallery-item lightbox-trigger" data-category="commercial"><img src="assets/project_commercial.png" alt="Corporate Plaza Systems"><div class="gallery-info"><h4>Metropolis Commercial Center</h4><p>Dual 120,000L corrugated steel reservoirs supplying landscape irrigation.</p></div></div>
           <div class="gallery-item lightbox-trigger" data-category="agricultural"><img src="assets/product_agricultural.png" alt="Agricultural Deep Storage"><div class="gallery-info"><h4>Valley Vineyards</h4><p>500,000L custom zincalume tank array designed for farm irrigation.</p></div></div>
           <div class="gallery-item lightbox-trigger" data-category="residential"><img src="assets/product_showcase.png" alt="Modern Garden Tank Integration"><div class="gallery-info"><h4>Aura Architectural Residence</h4><p>High-end graphite cylindrical tank matching slate garden layout.</p></div></div>
-          <div class="gallery-item lightbox-trigger" data-category="commercial"><img src="assets/product_underground.png" alt="Industrial Manufacturing Site"><div class="gallery-info"><h4>Logistics Park Center</h4><p>Large volume storm water retention facility with vortex multi-filtration.</p></div></div>
+          <div class="gallery-item lightbox-trigger" data-category="commercial"><img src="assets/logistics_park.png" alt="Industrial Manufacturing Site"><div class="gallery-info"><h4>Logistics Park Center</h4><p>Large volume storm water retention facility with vortex multi-filtration.</p></div></div>
           <div class="gallery-item lightbox-trigger" data-category="agricultural"><img src="assets/product_overhead.png" alt="Extreme Weather Resilience"><div class="gallery-info"><h4>Outback Agro Storage</h4><p>High wind rated 150,000L galvanised tank with thermal shield coating.</p></div></div>
         </div>
       </div>
@@ -1600,72 +1698,60 @@ Views.contact = () => {
       </div>
     </section>
 
-    <!-- S2: SECURE GENERAL CONTACT FORM (Above, handled by the first tab widget) -->
-    <section class="section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-      <div class="container" style="text-align: center; max-width: 700px;">
-        <span class="card-tag">Communication Integrity</span>
-        <h2>High-Priority Encrypted Channel</h2>
-        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
-          Our servers route client messages via secure TLS channels directly to territory engineering leads, securing quick response times.
-        </p>
-      </div>
-    </section>
-
-    <!-- S3: DETAILED ENGINEERING RFP FORM (Above, handled by the second tab widget) -->
-    <section class="section" style="background-color: var(--bg-tertiary);">
-      <div class="container" style="text-align: center; max-width: 700px;">
-        <span class="card-tag">Asset Survey</span>
-        <h2>Request Professional Site Dimensioning Audit</h2>
-        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
-          Need certified structural slabs dimensioning? Our engineers conduct local spatial scans using high-density laser sensors.
-        </p>
-      </div>
-    </section>
-
-    <!-- S4: DIRECTION ROUTES MAPPING DETAILS -->
-    <section class="section" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+    <!-- S2: WORLDWIDE OFFICES & DIRECTIONS -->
+    <section class="section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
       <div class="container">
         <div style="text-align: center; margin-bottom: var(--space-lg);" class="reveal-up">
-          <span class="card-tag">Offices</span>
-          <h2>Corporate Headquarters Travel Directions</h2>
+          <span class="card-tag">Global Presence</span>
+          <h2>Corporate Offices & Visit Directions</h2>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            Schedule an in-person meeting at our regional headquarters.
+          </p>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;" class="reveal-up">
-          <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
-            <h4>Sydney HQ Directions</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Located in the CBD core. Access via Wynyard Transit terminal, York street exit bounds.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-md);" class="reveal-up">
+          <div class="glass" style="padding: 2rem; border-radius: 16px; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="color: var(--primary);"><i data-lucide="map-pin" style="width: 28px; height: 28px;"></i></div>
+            <h4 style="font-weight: var(--fw-h3);">Sydney APAC Headquarters</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              <strong>Address:</strong> Level 36, 12 York Street, Sydney, NSW<br>
+              <strong>Phone:</strong> +61 2 9888 1200
+            </p>
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <span style="font-size: 0.8rem; font-weight: var(--fw-btn); color: var(--primary); text-transform: uppercase;">Directions</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Located in the CBD core. Access via Wynyard Transit terminal, York street exit bounds.</p>
+            </div>
           </div>
-          <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
-            <h4>LA Office Directions</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Central downtown district. Take Grand Ave access exit off Highway 110.</p>
+          
+          <div class="glass" style="padding: 2rem; border-radius: 16px; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="color: var(--primary);"><i data-lucide="map-pin" style="width: 28px; height: 28px;"></i></div>
+            <h4 style="font-weight: var(--fw-h3);">Los Angeles Office</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              <strong>Address:</strong> 420 Grand Avenue, Los Angeles, CA<br>
+              <strong>Phone:</strong> +1 (800) 555-0199
+            </p>
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <span style="font-size: 0.8rem; font-weight: var(--fw-btn); color: var(--primary); text-transform: uppercase;">Directions</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Central downtown district. Take Grand Ave access exit off Highway 110.</p>
+            </div>
+          </div>
+          
+          <div class="glass" style="padding: 2rem; border-radius: 16px; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="color: var(--primary);"><i data-lucide="map-pin" style="width: 28px; height: 28px;"></i></div>
+            <h4 style="font-weight: var(--fw-h3);">London European Depot</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              <strong>Address:</strong> Greenway Logistics park, London, UK<br>
+              <strong>Phone:</strong> +44 20 7946 0958
+            </p>
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <span style="font-size: 0.8rem; font-weight: var(--fw-btn); color: var(--primary); text-transform: uppercase;">Directions</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Off the M25 orbital. Enter via the heavy transport gate 4 for visitor parking.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- S5: WORLDWIDE OFFICES CONTACTS LISTS -->
-    <section class="section">
-      <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md);" class="reveal-up">
-          <div class="glass" style="padding: 2rem; border-radius: 16px;">
-            <div style="color: var(--primary); margin-bottom: 1rem;"><i data-lucide="map-pin"></i></div>
-            <h4>Sydney APAC Office</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Level 36, 12 York Street, Sydney, NSW • +61 2 9888 1200</p>
-          </div>
-          <div class="glass" style="padding: 2rem; border-radius: 16px;">
-            <div style="color: var(--primary); margin-bottom: 1rem;"><i data-lucide="map-pin"></i></div>
-            <h4>Los Angeles Office</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">420 Grand Avenue, Los Angeles, CA • +1 (800) 555-0199</p>
-          </div>
-          <div class="glass" style="padding: 2rem; border-radius: 16px;">
-            <div style="color: var(--primary); margin-bottom: 1rem;"><i data-lucide="map-pin"></i></div>
-            <h4>London European Depot</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Greenway Logistics park, London, UK • +44 20 7946 0958</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S6: WHATSAPP CALL ROUTING -->
+    <!-- S3: WHATSAPP CALL ROUTING -->
     <section class="section" style="background-color: var(--bg-tertiary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
       <div class="container" style="text-align: center;">
         <span class="card-tag">Instant Connection</span>
@@ -1677,7 +1763,7 @@ Views.contact = () => {
       </div>
     </section>
 
-    <!-- S7: OUT-OF-HOURS EMERGENCY TELEMETRY SUPPORT -->
+    <!-- S4: OUT-OF-HOURS EMERGENCY TELEMETRY SUPPORT -->
     <section class="section">
       <div class="container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-lg); align-items: center;">
         <div class="reveal-up">
